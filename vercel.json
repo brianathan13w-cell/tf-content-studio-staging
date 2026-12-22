@@ -1,0 +1,45 @@
+{
+  "framework": null,
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci --no-fund --no-audit",
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "main": false,
+      "master": false,
+      "production": false,
+      "staging": true
+    }
+  }
+}
