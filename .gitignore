@@ -3,3 +3,6 @@ dist/
 .vercel/
 .env*
 *.log
+pages-dist/
+.wrangler/
+.dev.vars*

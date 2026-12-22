@@ -1,7 +1,29 @@
 {
-  "name": "tf-content-studio-staging", "private": true, "version": "1.0.0", "type":"module",
-  "engines":{"node":"24.x"},
-  "scripts":{"build":"node build.mjs","test":"node --import tsx tests/market.ts && node --import tsx tests/staging.ts","predeploy:staging":"npm test && npm run build","deploy:staging":"vercel deploy --yes --target preview"},
-  "dependencies":{"@vercel/blob":"3.0.0","react":"19.2.6","react-dom":"19.2.6","lucide-react":"1.31.0"},
-  "devDependencies":{"esbuild":"0.28.0","tsx":"4.21.0","typescript":"5.9.3","@types/node":"^24","@types/react":"^19","@types/react-dom":"^19"}
+  "name": "tf-content-studio-staging",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "npm run check && node cloudflare/build.mjs",
+    "check": "tsc -p cloudflare/tsconfig.json && node --import tsx tests/market.ts",
+    "test": "npm run build && node cloudflare/test.mjs",
+    "import:staging": "node cloudflare/import.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "1.31.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
 }

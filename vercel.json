@@ -35,11 +35,6 @@
     }
   ],
   "git": {
-    "deploymentEnabled": {
-      "main": false,
-      "master": false,
-      "production": false,
-      "staging": true
-    }
+    "deploymentEnabled": false
   }
 }
