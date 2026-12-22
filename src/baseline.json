@@ -1,0 +1,806 @@
+[
+ {
+  "url": "https://www.ireborn.co.id/shop/arrezo-motorized-treadmill/",
+  "name": "Arrezo",
+  "spec": {
+   "kind": "run",
+   "load": 100,
+   "width": 41,
+   "length": 121,
+   "speed": 14,
+   "motor": "DC",
+   "hp": 2,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Variasi latihan",
+    "Koneksi",
+    "Kontrol layar",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 7117500
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Variasi latihan",
+   "Koneksi",
+   "Kontrol layar",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/zenius-motorized-treadmill/",
+  "name": "Zenius Pro",
+  "spec": {
+   "kind": "run",
+   "load": 80,
+   "width": 46,
+   "length": 121,
+   "speed": 15,
+   "motor": "DC",
+   "hp": 2,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Kontrol layar",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 7500000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Koneksi",
+   "Kontrol layar",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/iturin-pro-motorized-treadmill/",
+  "name": "iTurin Pro",
+  "spec": {
+   "kind": "run",
+   "load": 130,
+   "width": 50,
+   "length": 121,
+   "speed": 18,
+   "motor": "DC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "conflict": true,
+   "signals": [
+    "Suara motor",
+    "Kontrol layar",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 8895000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Suara motor",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/torino-motorized-treadmill/",
+  "name": "Torino",
+  "spec": {
+   "kind": "run",
+   "load": 130,
+   "width": 46,
+   "length": 130,
+   "speed": 16,
+   "motor": "DC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Hiburan",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 10012500
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hiburan",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/ismart-pro-motorized-treadmill/",
+  "name": "iSmart Pro",
+  "spec": {
+   "kind": "run",
+   "load": 120,
+   "width": 46,
+   "length": 120,
+   "speed": 16,
+   "motor": "DC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "conflict": true,
+   "signals": [
+    "Suara motor",
+    "Kenyamanan",
+    "Kontrol layar",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 9495000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Suara motor",
+   "Kenyamanan",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/moscow-m1-motorized-treadmill/",
+  "name": "Moscow",
+  "spec": {
+   "kind": "run",
+   "load": 120,
+   "width": 45,
+   "length": 120,
+   "speed": 15,
+   "motor": "DC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "rise": 20,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Kenyamanan",
+    "Variasi latihan",
+    "Koneksi",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 6900000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Kenyamanan",
+   "Variasi latihan",
+   "Koneksi",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/genova-pro-motorized-treadmill/",
+  "name": "Genova Pro",
+  "spec": {
+   "kind": "run",
+   "load": 100,
+   "width": 41,
+   "length": 121,
+   "speed": 16,
+   "motor": "DC",
+   "hp": 2,
+   "incline": "Auto",
+   "conflict": true,
+   "signals": [
+    "Hemat ruang",
+    "Suara motor",
+    "Kenyamanan",
+    "Hiburan",
+    "Koneksi",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 5145000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hemat ruang",
+   "Suara motor",
+   "Kenyamanan",
+   "Hiburan",
+   "Koneksi",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/treadmill-commercial-ir-500a/",
+  "name": "IR-500A",
+  "spec": {
+   "kind": "run",
+   "load": 200,
+   "width": 56,
+   "speed": 20,
+   "motor": "AC",
+   "hp": 3,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "warn": "Panjang belt mungkin mencakup keliling. Panjang dikecualikan."
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Tanjakan",
+   "Beban pengguna"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/genova-pro-plus-motorized-treadmill/",
+  "name": "Genova Pro Plus",
+  "spec": {
+   "kind": "run",
+   "load": 100,
+   "width": 41,
+   "length": 121,
+   "speed": 16,
+   "motor": "DC",
+   "hp": 2,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 5512500
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/x9-motorized-treadmill/",
+  "name": "X9",
+  "spec": {
+   "kind": "run",
+   "load": 160,
+   "width": 52,
+   "length": 150,
+   "speed": 20,
+   "motor": "AC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "rise": 18,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Hiburan",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 18495000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hiburan",
+   "Tanjakan",
+   "Beban pengguna"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/paris-pro-motorized-treadmill/",
+  "name": "Paris Pro",
+  "spec": {
+   "kind": "run",
+   "load": 120,
+   "width": 45,
+   "length": 130,
+   "speed": 18,
+   "motor": "DC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "conflict": true,
+   "signals": [
+    "Kenyamanan",
+    "Hiburan",
+    "Variasi latihan",
+    "Koneksi",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 8700000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Kenyamanan",
+   "Hiburan",
+   "Variasi latihan",
+   "Koneksi",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/x8-motorized-treadmill/",
+  "name": "X8",
+  "spec": {
+   "kind": "run",
+   "load": 150,
+   "width": 58,
+   "length": 145,
+   "speed": 20,
+   "motor": "AC",
+   "hp": 2.5,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Hiburan",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 16312500
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hiburan",
+   "Tanjakan",
+   "Beban pengguna"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/treadmill-commercial-ir-1000a/",
+  "name": "IR-1000A",
+  "spec": {
+   "kind": "run",
+   "load": 200,
+   "width": 58,
+   "speed": 20,
+   "motor": "AC",
+   "hp": 3,
+   "incline": "Auto",
+   "rise": 20,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Hiburan",
+    "Koneksi",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "warn": "Panjang belt mungkin mencakup keliling. Panjang dikecualikan."
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hiburan",
+   "Koneksi",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/q1-quantum-motorized-treadmill/",
+  "name": "Q1 Max",
+  "spec": {
+   "kind": "run",
+   "load": 150,
+   "width": 52,
+   "length": 135,
+   "speed": 20,
+   "motor": "DC",
+   "hp": 3,
+   "incline": "Auto",
+   "rise": 32,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Suara motor",
+    "Hiburan",
+    "Variasi latihan",
+    "Koneksi",
+    "Kontrol layar",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 14595000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Suara motor",
+   "Hiburan",
+   "Variasi latihan",
+   "Kontrol layar",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/ismart-motorized-treadmill/",
+  "name": "iSmart",
+  "spec": {
+   "kind": "run",
+   "load": 120,
+   "width": 43,
+   "length": 130,
+   "speed": 15,
+   "motor": "DC",
+   "hp": 2.5,
+   "conflict": false,
+   "signals": [
+    "Hemat ruang",
+    "Koneksi",
+    "Kontrol layar",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 7980000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hemat ruang",
+   "Koneksi",
+   "Kontrol layar"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/aires-i8-motorized-treadmill/",
+  "name": "Aires i8",
+  "spec": {
+   "kind": "run",
+   "load": 90,
+   "width": 41,
+   "length": 121,
+   "speed": 14,
+   "motor": "DC",
+   "hp": 2,
+   "incline": "Manual",
+   "rise": 3,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Hiburan",
+    "Koneksi",
+    "Kontrol layar",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 6442500
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hiburan",
+   "Koneksi",
+   "Tanjakan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/curved-treadmill-commercial-ir-800/",
+  "name": "IR-800 Curved Treadmill",
+  "spec": {
+   "kind": "curve",
+   "load": 180,
+   "width": 48,
+   "speed": 20,
+   "conflict": false,
+   "signals": [
+    "Variasi latihan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "warn": "Panjang belt mungkin mencakup keliling. Panjang dikecualikan."
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Variasi latihan"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/isiena-2-in-1-motorized-treadmill/",
+  "name": "iSiena 2 In 1",
+  "spec": {
+   "kind": "pad",
+   "load": 110,
+   "speed": 14,
+   "motor": "DC",
+   "hp": 1.5,
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Kontrol layar",
+    "Dua mode",
+    "Beban pengguna"
+   ],
+   "price": 4800000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Koneksi",
+   "Kontrol layar",
+   "Dua mode"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/venice-walking-pad/",
+  "name": "Venice Walking Pad",
+  "spec": {
+   "kind": "pad",
+   "load": 75,
+   "width": 38,
+   "length": 95,
+   "speed": 6,
+   "motor": "DC",
+   "hp": 1.25,
+   "conflict": false,
+   "signals": [
+    "Hemat ruang",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 1890000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hemat ruang"
+  ]
+ },
+ {
+  "url": "https://www.ireborn.co.id/shop/venio-motorized-treadmill/",
+  "name": "Venio",
+  "spec": {
+   "kind": "run",
+   "load": 80,
+   "speed": 12,
+   "motor": "DC",
+   "hp": 1.5,
+   "conflict": false,
+   "signals": [
+    "Hemat ruang",
+    "Hiburan",
+    "Variasi latihan",
+    "Beban pengguna"
+   ],
+   "price": 3195000
+  },
+  "at": "2026-12-21",
+  "lead": [
+   "Hemat ruang",
+   "Hiburan",
+   "Variasi latihan"
+  ]
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-dual-pad-max",
+  "name": "DUAL PAD MAX",
+  "spec": {
+   "kind": "pad",
+   "load": 150,
+   "width": 46,
+   "length": 110,
+   "speed": 16,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Dua mode",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 7580000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-dual-pad-pro",
+  "name": "DUAL PAD PRO",
+  "spec": {
+   "kind": "pad",
+   "load": 120,
+   "width": 40,
+   "length": 107,
+   "speed": 16,
+   "incline": "Auto",
+   "rise": 12,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Dua mode",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 4780000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-dual-pad",
+  "name": "DUAL PAD",
+  "spec": {
+   "kind": "pad",
+   "load": 120,
+   "width": 42,
+   "length": 103,
+   "speed": 12,
+   "incline": "Manual",
+   "rise": 3,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Dua mode",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 3880000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-ultima-auto-incline",
+  "name": "ULTIMA AUTO INCLINE",
+  "spec": {
+   "kind": "run",
+   "load": 130,
+   "width": 46,
+   "length": 122,
+   "speed": 16,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 7380000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-triangle-pad-auto-incline",
+  "name": "TRIANGLE PAD AUTO INCLINE",
+  "spec": {
+   "kind": "pad",
+   "load": 120,
+   "width": 45,
+   "length": 122,
+   "speed": 12,
+   "incline": "Auto",
+   "rise": 15,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Dua mode",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 5880000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-new-running-pad",
+  "name": "NEW RUNNING PAD",
+  "spec": {
+   "kind": "pad",
+   "load": 120,
+   "width": 40,
+   "length": 104,
+   "speed": 12,
+   "incline": "Tanpa",
+   "conflict": false,
+   "signals": [
+    "Koneksi",
+    "Dua mode",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 3880000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-walking-pad-incline",
+  "name": "WALKING PAD INCLINE",
+  "spec": {
+   "kind": "pad",
+   "load": 100,
+   "width": 39,
+   "length": 100,
+   "speed": 6,
+   "incline": "Tetap",
+   "rise": 6,
+   "unit": "%",
+   "conflict": false,
+   "signals": [
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 2580000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-new-running-pad-metallic",
+  "name": "NEW RUNNING PAD METALLIC",
+  "spec": {
+   "kind": "pad",
+   "load": 120,
+   "width": 40,
+   "length": 107,
+   "speed": 16,
+   "incline": "Tanpa",
+   "conflict": false,
+   "signals": [
+    "Hemat ruang",
+    "Koneksi",
+    "Dua mode",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 4780000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ },
+ {
+  "url": "https://shop.bodimax.co.id/products/bodimax-running-pad-pastel-pro-mint",
+  "name": "RUNNING PAD PASTEL PRO MINT",
+  "spec": {
+   "kind": "pad",
+   "load": 100,
+   "width": 42,
+   "length": 101,
+   "speed": 10,
+   "incline": "Manual",
+   "rise": 1,
+   "unit": "level",
+   "conflict": false,
+   "signals": [
+    "Hemat ruang",
+    "Suara motor",
+    "Variasi latihan",
+    "Dua mode",
+    "Tanjakan",
+    "Beban pengguna",
+    "Area langkah"
+   ],
+   "price": 2680000
+  },
+  "at": "2026-12-21",
+  "lead": []
+ }
+]
