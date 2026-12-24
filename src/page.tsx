@@ -5,7 +5,9 @@ import {Card,Product,State,Research,Metric,Note,seed,checks,formats,stages,color
 import {CatalogMarket} from './MarketPanel'
 import {Explorer} from './Explorer'
 import {lookup} from './analysis'
-import catalog from './products.json'
+import {Settings2} from 'lucide-react'
+import {AdminCenter} from './AdminCenter'
+import {archived,blank,bytes,cleanProduct,inventory,maxBytes,productError,upsert} from './adminData'
 import posts from './posts.json'
 import boards from './boards.json'
 
@@ -57,9 +59,19 @@ const back='https://docs.google.com/spreadsheets/d/1-gPwoc2rEGpqn2wwEyDLhOkIJ-lT
 export default function Studio(){
  const {data:d,change,status,ready,retry}=useData()
  const [exploreSku,chooseProduct]=useLocal('')
- const [section,S]=useLocal(8),[view,V]=useLocal(0),[month,M]=useLocal("2027-01"),[q,Q]=useLocal(''),[format,F]=useLocal(''),[sku,K]=useLocal(''),[pop,P]=useLocal(''),[side,B]=useLocal(false),[hint,H]=useLocal(''),[modal,D]=useLocal(''),[edit,E]=useLocal<Draft|null>(null),[prod,U]=useLocal<Product|null>(null),[ref,R]=useLocal<Research|null>(null),[pick,J]=useLocal('TL-580'),[archive,A]=useLocal(0),[drag,G]=useLocal(''),[over,O]=useLocal(-1),[prompt,T]=useLocal(''),[wait,W]=useLocal(false),[target,Y]=useLocal('Pelari yang baru mencoba latihan hybrid'),[mode,I]=useLocal(0),[showMenu,Z]=useLocal(false)
+ const [section,S]=useLocal(()=>new URLSearchParams(location.search).get('admin')==='1'?9:8),[view,V]=useLocal(0),[month,M]=useLocal("2027-01"),[q,Q]=useLocal(''),[format,F]=useLocal(''),[sku,K]=useLocal(''),[pop,P]=useLocal(''),[side,B]=useLocal(false),[hint,H]=useLocal(''),[modal,D]=useLocal(''),[edit,E]=useLocal<Draft|null>(null),[prod,U]=useLocal<Product|null>(null),[ref,R]=useLocal<Research|null>(null),[pick,J]=useLocal('TL-580'),[archive,A]=useLocal(0),[drag,G]=useLocal(''),[over,O]=useLocal(-1),[prompt,T]=useLocal(''),[wait,W]=useLocal(false),[target,Y]=useLocal('Pelari yang baru mencoba latihan hybrid'),[mode,I]=useLocal(0),[showMenu,Z]=useLocal(false)
  const search=useRef<HTMLInputElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null)
- const products=[...d.products,...[...catalog.slice(-4),...catalog.slice(0,-4)].filter(p=>!d.products.some(a=>a.sku===p.sku))]
+ const allProducts=inventory(d)
+ const products=allProducts.filter(p=>!archived(d,p))
+ const activeRefs=d.research.filter(r=>!d.archivedRefs?.includes(r.id))
+ const pickSku=products.find(p=>p.sku===pick)?.sku||products[0].sku
+ useEffect(()=>{if(ready&&pickSku!==pick)J(pickSku)},[ready,pickSku,pick])
+ useEffect(()=>{
+  const url=new URL(location.href)
+  if(section===9){url.searchParams.set('admin','1');url.searchParams.delete('sku')}
+  else url.searchParams.delete('admin')
+  if(url.href!==location.href)window.history.replaceState(window.history.state,'',url.href)
+ },[section])
  const loadedQuery=useRef(false)
  useEffect(()=>{
  if(!ready||loadedQuery.current)return
@@ -85,7 +97,7 @@ export default function Studio(){
  async function copy(text:string){try{await navigator.clipboard.writeText(text);msg('Tersalin ke clipboard')}catch{T(text);D('Salin teks')}}
  function ask(text:string){T('Content Studio '+text+(d.brand!==seed.brand?'\nPanduan kreatif workspace\n'+d.brand:''));D('Lanjut di ChatGPT');P('')}
  function card(c:Draft){close();E({...c});D(c.idea?'Simpan ide':c.id?'Detail konten':'Konten baru')}
- function start(stage=0,date=month+'-01',product=sku||'TL-580'){card({...template(date,product),stage,format:format||'Reels'})}
+ function start(stage=0,date=month+'-01',product=sku||pickSku){card({...template(date,product),stage,format:format||'Reels'})}
  function addIdea(){card({...template(month+'-01',pick),idea:true})}
  function patch(x:Partial<Card>){E(e=>e?{...e,...x}:null)}
  function saveCard(){
@@ -105,7 +117,7 @@ export default function Studio(){
  const selected=products.find(p=>p.sku===pick)??products[0]
  function research(type='Kompetitor',r?:Research){R(r||{id:'',title:'',sku:pick,type,url:'',body:''});D(r?'Edit referensi':'Tambah referensi')}
  function pView(p:Product){U(p);D('Detail produk')}
- function pList(){return products.map(p=><option key={p.sku} value={p.sku}>{p.sku}{p.name!==p.sku?' · '+p.name:''}</option>)}
+ function pList(actual?:string){return <>{actual&&!products.some(p=>p.sku===actual)&&<option value={actual}>{actual} · Arsip</option>}{products.map(p=><option key={p.sku} value={p.sku}>{p.sku}{p.name!==p.sku?' · '+p.name:''}</option>)}</>}
  function task(p:Product){ask('/product '+p.sku+' — '+p.name+'. '+p.info+'\nCek ulang sumber produk, riset kompetitor lokal dan global, lalu usulkan 3 angle yang beda dari histori. Pisahkan fakta dan asumsi.')}
  function drop(e:React.DragEvent,i:number,before?:string,date?:string){
  e.preventDefault();e.stopPropagation();const id=drag||e.dataTransfer.getData('text/plain')
@@ -130,7 +142,7 @@ export default function Studio(){
  const actions=['Konten baru','Ide baru','Ganti kategori','Catat Insight','Produk baru','Referensi','Sumber baru','Edit panduan']
  const jump=(k:string)=>{go(1);J(k);D('Racik ide')}
  const fields=(title:string,v:string,set:(v:string)=>void,multi=0,req=false,tip='')=><label>{title}{multi?<textarea rows={multi} required={req} value={v} placeholder={tip} onChange={e=>set(e.target.value)}/>:<input required={req} value={v} placeholder={tip} onChange={e=>set(e.target.value)}/>}</label>
- const refs=d.research.filter(r=>r.type===sections[section]&&same([r.title,r.sku,r.body].join(' '),q))
+ const refs=activeRefs.filter(r=>r.type===sections[section]&&same([r.title,r.sku,r.body].join(' '),q))
  function link(r:Research){return <div className="box" key={r.id}><div className="line"><small>{r.sku}</small><span className="spacer"/><button className="icon" aria-label="Edit referensi" onClick={()=>research(r.type,r)}><PenLine/></button></div><h3>{r.title}</h3><p>{r.body}</p><div className="line wrap">{safe(r.url)&&<a href={r.url} target="_blank" rel="noreferrer">Buka sumber <ArrowUpRight/></a>}<span className="spacer"/><button className="text" onClick={()=>card({...template(month+'-01',r.sku),title:r.title,body:r.body+'\n'+r.url})}>Jadikan brief</button></div></div>}
  const listProd=products.filter(p=>same(p.name+' '+p.sku+' '+p.cat,q))
  const dayOne=(new Date(month+'-01T12:00Z').getUTCDay()+6)%7
@@ -150,14 +162,14 @@ export default function Studio(){
  <aside><div className="brand"><img src="/favicon.svg" alt="TF"/> <div>Content Studio<span>Total Fitness</span></div></div>
  <button className={'nav explorerNav '+(section===8?'active':'')} onClick={()=>analyzeNow('')}><Search/>Cari SKU</button>
  {sections.map((n,i)=>{const Icon=nav[i];return <React.Fragment key={n}>{(i===0||i===4)&&<div className="navLabel">{i===0?'Workspace':'Library'}</div>}<button className={'nav '+(i===section?'active':'')} onClick={()=>go(i)}><Icon/>{n}{i===1&&<small>{d.ideas.length}</small>}</button></React.Fragment>})}
- <div className="spacer"/><button className="nav" onClick={()=>D('Panduan Content Studio')}><CircleHelp/>Panduan</button><button className="user" onClick={()=>D('Workspace privat')}><b>BW</b><div>Bri Wicaksono<span>Total Fitness</span></div><MoreHorizontal/></button>
+ <div className="spacer"/><button className={'nav ahNav '+(section===9?'active':'')} onClick={()=>go(9)}><Settings2/>Admin Center</button><button className="nav" onClick={()=>D('Panduan Content Studio')}><CircleHelp/>Panduan</button><button className="user" onClick={()=>D('Workspace privat')}><b>BW</b><div>Bri Wicaksono<span>Total Fitness</span></div><MoreHorizontal/></button>
  </aside>
  <main>
- <div className="top"><span className="stage-tag">Staging</span><button aria-label="Toggle menu" className="icon" onClick={()=>B(!side)}><PanelLeft/></button><i/><span className="bread">Total Fitness <ChevronRight/> <strong>{sections[section]||"Cari SKU"}</strong></span>
- <span className="spacer"/>{section===8?<button className="text" onClick={()=>go(0)}><Columns3/>Papan konten</button>:<div className="search"><Search/><input ref={search} aria-label="Pencarian" placeholder={['Cari konten…','Cari ide…','Cari arsip…','Cari judul…','Cari produk…','Cari brand…','Cari riset…','Cari panduan…'][section]} value={q} onKeyDown={e=>{if(e.key==="Enter"&&lookup(products,q).length){const m=lookup(products,q); if(m.length===1||m[0].rank<m[1].rank)analyzeNow(m[0].p.sku);else{analyzeNow("");msg("Cari SKU lengkap untuk membedakan varian.")}}}} onChange={e=>Q(e.target.value)}/>{q?<button aria-label="Hapus pencarian" className="icon" onClick={()=>Q('')}><X/></button>:<kbd>⌘ K</kbd>}</div>}
+ <div className="top"><span className="stage-tag">Staging</span><button aria-label="Toggle menu" className="icon" onClick={()=>B(!side)}><PanelLeft/></button><i/><span className="bread">Total Fitness <ChevronRight/> <strong>{section===9?"Admin Center":sections[section]||"Cari SKU"}</strong></span>
+ <span className="spacer"/>{section===9?<button className="text" onClick={()=>analyzeNow('')}><Search/>Cari SKU</button>:section===8?<button className="text" onClick={()=>go(0)}><Columns3/>Papan konten</button>:<div className="search"><Search/><input ref={search} aria-label="Pencarian" placeholder={['Cari konten…','Cari ide…','Cari arsip…','Cari judul…','Cari produk…','Cari brand…','Cari riset…','Cari panduan…'][section]} value={q} onKeyDown={e=>{if(e.key==="Enter"&&lookup(products,q).length){const m=lookup(products,q); if(m.length===1||m[0].rank<m[1].rank)analyzeNow(m[0].p.sku);else{analyzeNow("");msg("Cari SKU lengkap untuk membedakan varian.")}}}} onChange={e=>Q(e.target.value)}/>{q?<button aria-label="Hapus pencarian" className="icon" onClick={()=>Q('')}><X/></button>:<kbd>⌘ K</kbd>}</div>}
  <button className="icon" aria-label="Panduan" onClick={()=>D('Panduan Content Studio')}><CircleHelp/></button></div>
  <div className="page">
- {section===8?<Explorer products={products} ready={ready} sku={exploreSku} onRun={chooseProduct} d={d} month={month} edit={card} ask={ask} copy={copy} product={pView} art={cover} create={v=>{U({sku:v.toUpperCase(),name:'',cat:'',info:'',source:'Brief Bri'});D('Produk baru')}}/>:<div className="heading line wrap"><h1>{sections[section]||"Cari SKU"}</h1>
+ {section===9?(ready?<AdminCenter d={d} status={status} change={change} notify={msg} download={dl} edit={p=>{U(p||{...blank,source:'Brief Bri'});D(p?'Edit produk':'Produk baru')}} refEdit={r=>research('Kompetitor',r)}/>:<p>Memuat Admin Center…</p>):section===8?<Explorer products={products} ready={ready} sku={exploreSku} onRun={chooseProduct} d={{...d,research:activeRefs}} month={month} edit={card} ask={ask} copy={copy} product={pView} art={cover} create={v=>{U({sku:v.toUpperCase(),name:'',cat:'',info:'',source:'Brief Bri'});D('Produk baru')}}/>:<div className="heading line wrap"><h1>{section===9?"Admin Center":sections[section]||"Cari SKU"}</h1>
  {section===0&&<div className="picker"><button aria-label="Bulan sebelumnya" className="icon" onClick={()=>M(monthStep(month,-1))}><ChevronLeft/></button><button onClick={()=>show('month')}>{fmt(month,true)}<ChevronDown size={15}/></button><button aria-label="Bulan berikutnya" className="icon" onClick={()=>M(monthStep(month,1))}><ChevronRight/></button>
  {pop==='month'&&<div className="pop months"><label>Bulan kerja<input type="month" value={month} onChange={e=>{if(e.target.value){M(e.target.value);P('')}}}/></label><button onClick={()=>{M('2027-01');P('')}}>Draft Januari 2027</button><button onClick={()=>{M(day().slice(0,7));P('')}}>Bulan ini</button></div>}</div>}
  <span className="spacer"/>
@@ -193,7 +205,7 @@ export default function Studio(){
  {edit&&!prompted(modal)&&<form onSubmit={e=>{e.preventDefault();saveCard()}}>
  {edit.cover&&<div className="hero" style={cover(edit.cover)}/>}
  {fields('Judul konten',edit.title,title=>patch({title}),0,true,'Contoh: The Second Kilometer')}
- <div className="pair"><label>Produk<select value={edit.sku} onChange={e=>patch({sku:e.target.value})}>{pList()}</select></label><label>Format<select value={edit.format} onChange={e=>patch({format:e.target.value})}>{formats.map(f=><option key={f}>{f}</option>)}</select></label></div>
+ <div className="pair"><label>Produk<select value={edit.sku} onChange={e=>patch({sku:e.target.value})}>{pList(edit.sku)}</select></label><label>Format<select value={edit.format} onChange={e=>patch({format:e.target.value})}>{formats.map(f=><option key={f}>{f}</option>)}</select></label></div>
  {!edit.idea&&<div className="pair"><label>Tanggal rencana<input type="date" required value={edit.date} onChange={e=>patch({date:e.target.value})}/></label><label>Tahap<select value={edit.stage} onChange={e=>patch({stage:+e.target.value})}>{stages.map((s,i)=><option value={i} key={i}>{s}</option>)}</select></label></div>}
  <div className="pair">{fields('Audiens',edit.target,target=>patch({target}))}<label>Pilar<select value={edit.pillar} onChange={e=>patch({pillar:e.target.value})}><option>Education</option><option>Product</option></select></label></div>
  {fields('Hook',edit.hook,hook=>patch({hook}),2)}
@@ -204,16 +216,16 @@ export default function Studio(){
  {!edit.idea&&<><b>Quality control · {edit.checks.length}/5</b>{checks.map(t=><label className="line check" key={t}><input type="checkbox" checked={edit.checks.includes(t)} onChange={e=>patch({checks:e.target.checked?[...edit.checks,t]:edit.checks.filter(a=>a!==t)})}/>{t}</label>)}
  <div className="line wrap"><button type="button" className="text" onClick={()=>copy(outline(edit))}><Copy/>Salin brief</button><button type="button" className="text" onClick={()=>dl('TF-'+edit.sku+'.txt',outline(edit))}><Download/>Unduh</button><button type="button" className="text" onClick={()=>ask('/storyboard '+outline(edit))}><Sparkles/>Siapkan prompt</button></div></>}
  <div className="bottom"><button type="button" className="btn light" onClick={close}>Batal</button><button className="btn primary" disabled={wait||!ready}>Simpan {edit.idea?'ide':'konten'}</button></div></form>}
- {(modal==='Produk baru'||modal==='Edit produk')&&prod&&<form onSubmit={e=>{e.preventDefault();if((modal==='Produk baru'&&products.some(p=>key(prod.sku)===key(p.sku)))||!key(prod.sku))return msg('Periksa SKU. Gunakan kode baru yang unik.');change({products:[prod,...d.products.filter(p=>p.sku!==prod.sku)]});Q('');J(prod.sku);analyzeNow(prod.sku)}}>
+ {(modal==='Produk baru'||modal==='Edit produk')&&prod&&<form onSubmit={e=>{e.preventDefault();const item=cleanProduct(prod),err=productError(item);if(err)return msg(err);if(modal==='Produk baru'&&allProducts.some(p=>key(item.sku)===key(p.sku)))return msg('SKU sudah ada. Periksa produk aktif dan arsip.');const next=upsert(d,[item]);if(bytes({...d,products:next})>maxBytes)return msg('Batas penyimpanan 1,6 MB terlampaui.');change({products:next});Q('');J(item.sku);if(section===9)close();else analyzeNow(item.sku)}}>
  {modal==='Edit produk'?<b>{prod.sku}</b>:fields('Kode produk',prod.sku,sku=>U({...prod,sku:sku.toUpperCase().trim()}),0,true)}{fields('Nama',prod.name,name=>U({...prod,name}),0,true)}{fields('Kategori',prod.cat,cat=>U({...prod,cat}),0,true)}{fields('Sumber informasi',prod.source,source=>U({...prod,source}),0,true)}{fields('Spesifikasi yang sudah dikonfirmasi',prod.info,info=>U({...prod,info}),6,true)}<button className="btn primary">Simpan produk</button></form>}
  {modal==='Detail produk'&&prod&&<div className="stack"><small>{prod.cat} · {prod.source}</small><h2>{prod.sku} · {prod.name}</h2><div className="details">{prod.info}</div>
  <div className="line wrap"><button className="btn primary" onClick={()=>start(0,month+'-01',prod.sku)}><Plus/>Buat konten</button><button className="btn light" onClick={()=>jump(prod.sku)}>Racik ide</button></div>
  <button className="text" onClick={()=>D('Edit produk')}><PenLine/>Perbarui spesifikasi</button><button className="btn primary" onClick={()=>analyzeNow(prod.sku)}><ScanSearch/>Jalankan analisis</button><button className="text" onClick={()=>task(prod)}><Sparkles/>Siapkan /product untuk ChatGPT</button>
  <button className="text" onClick={()=>{go(2);A(0);Q(prod.sku)}}><Archive/>Cek riwayat posting</button>
- {d.research.filter(r=>r.sku===prod.sku).map(link)}</div>}
- {ref&&!prompted(modal)&&<form onSubmit={e=>{e.preventDefault();if(ref.url&&!safe(ref.url))return msg('Gunakan tautan https atau http.');change({research:[{...ref,id:ref.id||fresh()},...d.research.filter(r=>r.id!==ref.id)]});close();Q('')}}>
+ {activeRefs.filter(r=>r.sku===prod.sku).map(link)}</div>}
+ {ref&&!prompted(modal)&&<form onSubmit={e=>{e.preventDefault();if(!ref.title.trim()||!ref.body.trim())return msg('Lengkapi judul dan temuan.');if(ref.url&&!safe(ref.url))return msg('Gunakan tautan https atau http.');const research=[{...ref,id:ref.id||fresh()},...d.research.filter(r=>r.id!==ref.id)];if(bytes({...d,research})>maxBytes)return msg('Batas penyimpanan 1,6 MB terlampaui.');change({research});close();Q('')}}>
  {fields('Judul atau brand',ref.title,title=>R({...ref,title}),0,true)}
- <label>SKU<select value={ref.sku} onChange={e=>R({...ref,sku:e.target.value})}>{pList()}</select></label>
+ <label>SKU<select value={ref.sku} onChange={e=>R({...ref,sku:e.target.value})}>{pList(ref.sku)}</select></label>
  {fields('URL sumber',ref.url,url=>R({...ref,url}))}{fields('Temuan & peluang',ref.body,body=>R({...ref,body}),5,true)}<button className="btn primary">Simpan referensi</button></form>}
  {modal==='Racik ide'&&<div className="stack"><label>Produk<select value={pick} onChange={e=>J(e.target.value)}>{pList()}</select></label>
  {fields('Target audiens',target,Y)}
@@ -224,7 +236,7 @@ export default function Studio(){
  {modal==='Catat Insight'&&<form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const m={...Object.fromEntries(f),id:fresh()} as unknown as Metric;for(const k of ['views','reach','shares','saves'] as const)m[k]=+m[k];change({metrics:[m,...d.metrics]});close();Q('')}}><label>Judul postingan<input name="title" list="titles" required/><datalist id="titles">{d.cards.map(c=><option key={c.id}>{c.title}</option>)}</datalist></label><label>Tanggal pengukuran<input name="date" type="date" defaultValue={day()} required/></label><label>Distribusi<select name="paid"><option>Organik</option><option>Boosted</option></select></label><div className="pair">{['Views','Reach','Saves','Shares'].map(t=><label key={t}>{t}<input type="number" min="0" name={t.toLowerCase()} required/></label>)}</div><button className="btn primary">Simpan Insight</button></form>}
  {modal==='Edit panduan'&&<form onSubmit={e=>{e.preventDefault();change({brand:String(new FormData(e.currentTarget).get('brand'))});close();Q('')}}><textarea rows={18} name="brand" defaultValue={d.brand} required/><button className="btn primary">Simpan panduan</button></form>}
  {prompted(modal)&&<div className="stack">{modal==='Lanjut di ChatGPT'&&<p>Salin dan kirim pesan ini ke chat Content Studio. Hasil riset bisa lo tempel kembali di Riset, Kompetitor atau kartu terkait.</p>}<textarea aria-label="Perintah" rows={9} value={prompt} onFocus={e=>e.target.select()} onChange={e=>T(e.target.value)}/><button className="btn primary" onClick={()=>copy(prompt)}><Copy/>Salin teks</button>{edit&&<button className="text" onClick={()=>D('Detail konten')}>Kembali ke editor</button>}</div>}
- {(modal==='Panduan Content Studio'||modal==='Workspace privat')&&<div className="stack guide"><h3>Staging · Total Fitness</h3><p>Data uji tersimpan terpisah dari aplikasi utama.</p><p>Januari 2027 berisi contoh draft untuk dicoba. Tanggal dan tahap awal adalah usulan. Cover AI berfungsi sebagai referensi visual.</p><b>Atur alur produksi</b><p>Klik kartu untuk mengedit, unggah cover atau isi QC. Geser kartu ke kolom lain atau ubah tahap dari editor. Di Kalender, tarik ke tanggal baru. Di Kanvas, geser kartu dan tambahkan catatan.</p><b>Riset produk</b><p>Di Cari SKU, ketik kode lengkap dan tekan Enter. Aplikasi menggabungkan data produk, catatan kompetitor, histori, dan aturan konten. Pengecekan web hanya memeriksa halaman publik yang sudah dipilih. Untuk pencarian sumber baru gunakan riset lanjutan di chat. Data chat, Google Drive dan Insights belum tersinkron otomatis.</p><b>Data privat</b><p>Perubahan tersimpan setelah status Tersimpan muncul. Arsip dan katalog adalah indeks awal per 18 Desember 2026. Ekspor untuk membuat salinan papan.</p><button className="btn light" onClick={()=>dl('TF-workspace.json',JSON.stringify(d))}><Download/>Unduh data kerja</button></div>}
+ {(modal==='Panduan Content Studio'||modal==='Workspace privat')&&<div className="stack guide"><h3>Staging · Total Fitness</h3><p>Data uji tersimpan terpisah dari aplikasi utama.</p><p>Januari 2027 berisi contoh draft untuk dicoba. Tanggal dan tahap awal adalah usulan. Cover AI berfungsi sebagai referensi visual.</p><b>Atur alur produksi</b><p>Klik kartu untuk mengedit, unggah cover atau isi QC. Geser kartu ke kolom lain atau ubah tahap dari editor. Di Kalender, tarik ke tanggal baru. Di Kanvas, geser kartu dan tambahkan catatan.</p><b>Riset produk</b><p>Di Cari SKU, ketik kode lengkap dan tekan Enter. Aplikasi menggabungkan data produk, catatan kompetitor, histori, dan aturan konten. Pengecekan web hanya memeriksa halaman publik yang sudah dipilih. Untuk pencarian sumber baru gunakan riset lanjutan di chat. Data chat, Google Drive dan Insights belum tersinkron otomatis.</p><b>Admin Center</b><p>Kelola produk dan referensi, impor katalog, sunting panduan, serta unduh atau pulihkan cadangan. Semua pengguna login staging bersama memiliki akses yang sama.</p><b>Data privat</b><p>Perubahan tersimpan setelah status Tersimpan muncul. Arsip dan katalog adalah indeks awal per 18 Desember 2026. Ekspor untuk membuat salinan papan.</p><button className="btn light" onClick={()=>dl('TF-workspace.json',JSON.stringify(d))}><Download/>Unduh data kerja</button></div>}
  </Modal>}
  {hint&&<div className="toast" role="status">{hint}</div>}</div>
 }

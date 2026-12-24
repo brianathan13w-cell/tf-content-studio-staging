@@ -95,7 +95,7 @@ export function analyze(p:Product,d:State,month:string){
  const past=[...drafts.flatMap(c=>[c.title,c.hook]),...published.map(r=>r[4]),...scripts.map(r=>r[1])].filter(Boolean)
  const facts=features(p),first=facts[0]
  const dataRefs=d.research.filter(r=>key(r.sku)===key(p.sku))
- const links=related(group),more=dataRefs.filter(r=>!links.some(l=>l.url===r.url))
+ const links=related(group),more=dataRefs.filter(r=>r.type==='Kompetitor'||!links.some(l=>l.url===r.url))
  const metrics=d.metrics.filter(m=>matches(p,m.title)||drafts.some(c=>key(c.title)===key(m.title)))
  const name=p.name,sku=p.sku
  const pattern=[
