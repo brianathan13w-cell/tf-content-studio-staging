@@ -7,9 +7,11 @@ const config={bundle:true,format:'esm',target:'es2022',legalComments:'none',mini
 const client=(await build({...config,entryPoints:['src/entry.tsx'],jsx:'automatic',platform:'browser'})).outputFiles[0].text
 const filename='studio-'+createHash('sha256').update(client).digest('hex').slice(0,12)+'.js'
 const files={
+  '/admin-pdf.mjs':['application/javascript; charset=utf-8',await fs.readFile('node_modules/pdfjs-dist/build/pdf.min.mjs','utf8')],
+  '/admin-pdf-worker.mjs':['application/javascript; charset=utf-8',await fs.readFile('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','utf8')],
   ['/'+filename]:['application/javascript; charset=utf-8',client],
   '/index.html':['text/html; charset=utf-8',(await fs.readFile('src/index.html','utf8')).replace('__BUNDLE__',filename)],
-  '/studio.css':['text/css; charset=utf-8',await fs.readFile('src/globals.css','utf8')],
+  '/studio.css':['text/css; charset=utf-8',await fs.readFile('src/globals.css','utf8')+await fs.readFile('src/admin.css','utf8')],
   '/favicon.svg':['image/svg+xml',await fs.readFile('public/favicon.svg','utf8')],
   '/shots.webp':['image/webp',await fs.readFile('public/shots.webp','base64')],
   '/geist.woff2':['font/woff2',await fs.readFile('public/geist.woff2','base64')]
