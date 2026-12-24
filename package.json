@@ -8,22 +8,26 @@
   },
   "scripts": {
     "build": "npm run check && node cloudflare/build.mjs",
-    "check": "tsc -p cloudflare/tsconfig.json && node --import tsx tests/market.ts",
+    "check": "tsc -p cloudflare/tsconfig.json && node --import tsx tests/market.ts && node --import tsx tests/admin.ts",
     "test": "npm run build && node cloudflare/test.mjs",
     "import:staging": "node cloudflare/import.mjs"
   },
   "dependencies": {
     "@vercel/blob": "3.0.0",
+    "fflate": "0.8.2",
+    "lucide-react": "1.31.0",
+    "papaparse": "5.5.3",
+    "pdfjs-dist": "5.4.624",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "lucide-react": "1.31.0"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
+    "@types/node": "^24",
+    "@types/papaparse": "5.3.16",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "esbuild": "0.28.0",
     "tsx": "4.21.0",
-    "typescript": "5.9.3",
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "typescript": "5.9.3"
   }
 }

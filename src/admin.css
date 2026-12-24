@@ -1,0 +1,107 @@
+/* Workspace administration */
+.ahNav{margin-top:22px}
+.adminHub{max-width:1420px;margin:auto;padding-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:23px;--soft:#f6f8fd}
+.adminHub p{font-size:.905rem;line-height:1.5;margin-top:5px}
+.adminHub small{line-height:1.45}
+.ahTitle,.ahHead,.ahTools,.ahFoot,.ahEnd,.ahActions,.ahCounts,.ahCheck,.ahError{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ahTitle h1{font-size:clamp(1.65rem,2.2vw,2rem)}
+.ahStatus,.ahFlag{display:inline-flex;gap:7px;align-items:center;font-size:.81rem;font-weight:580;border-radius:7px;padding:6px 10px;color:#117555;background:#e3f6ee}
+.ahStatus.pending{color:#88580b;background:#fff5dc}
+.ahSummary,.ahPanel{border-radius:15px;border:1px solid var(--line);background:white;box-shadow:0 2px 5px #13285804}
+.ahSummary{display:grid;grid-template-columns:1fr 1fr 1.25fr minmax(220px,1.2fr);padding:21px 0}
+.ahSummary>div{padding:0 clamp(14px,1.5vw,27px);display:flex;align-items:center;gap:13px;min-width:0}
+.ahSummary>div+div{border-left:1px solid var(--line)}
+.ahGlyph{color:#345bf5;background:#edf1ff;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px}
+.ahGlyph.i1{color:#7951d0;background:#f3eefc}.ahGlyph.i2{color:#12806f;background:#e4f7f1}
+.ahGlyph svg{width:22px;height:22px}
+.ahSummary>div>div>b{font-size:1.47rem;line-height:1.27;display:block;letter-spacing:-.04em}
+.ahSummary>.ahGauge{display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:stretch}
+.ahGauge small{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap}
+.ahGauge b{color:var(--ink);font-size:.76rem}
+.ahGauge progress{width:100%;height:7px;border-radius:8px;overflow:hidden;border:0;background:#e9edf6;accent-color:var(--blue)}
+.ahGauge progress::-webkit-progress-bar{background:#e9edf6}
+.ahGauge progress::-webkit-progress-value{background:var(--blue);border-radius:8px}
+.adminHub nav{display:flex;gap:22px;overflow:auto;border-bottom:1px solid #dfe3ef;scrollbar-width:thin}
+.adminHub nav button{padding:0 3px 14px;white-space:nowrap;color:#59647d;border-bottom:3px solid transparent}
+.adminHub nav button:hover,.adminHub nav [aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.ahPanel{overflow:hidden}
+.ahHead{padding:23px 24px 18px}
+.ahHead h2,.ahForm h2{font-size:1.23rem}
+.ahTools{padding:0 24px 21px;gap:11px}
+.ahTools label{position:relative;flex:1;min-width:180px;max-width:440px}
+.ahTools label svg{position:absolute;top:12px;left:13px;color:var(--muted)}
+.adminHub .ahTools input{padding-left:40px;font-size:.88rem;height:41px}
+.adminHub .ahTools select{width:fit-content;max-width:220px;font-size:.87rem;height:41px;padding:0 24px 0 12px}
+.ahTools>div{display:flex;align-items:center;padding:4px;background:#f1f3f8;border-radius:9px;margin-left:auto}
+.ahTools button{padding:6px 13px;color:#626e85;font-size:.84rem;border-radius:6px}
+.ahTools button span{color:#65708a;font-size:.78rem}
+.ahTools [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #10224c20}
+.ahLine{display:grid;grid-template-columns:minmax(98px,1fr) 1.7fr 1.25fr 1.35fr 90px;align-items:center;padding:13px 24px;border-top:1px solid #ebedf4;gap:16px;font-size:.899rem;min-height:59px;overflow-wrap:anywhere}
+.ahLine:not(.ahCols):hover{background:#fafbff}
+.ahLine>div>b{font-weight:580;display:block}
+.ahLine>a{display:flex;align-items:center;gap:2px}
+.ahCode{font-size:.79rem;font-weight:610;color:#3054d8;background:#f0f4ff;padding:4px 8px;border-radius:6px;justify-self:start}
+.ahClip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#465371}
+.ahActions{justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+.ahActions .icon:hover{background:#e9edff;color:var(--blue)}
+.ahCols{min-height:40px;padding-block:10px;font-size:.76rem;font-weight:620;color:#626e86;background:#f6f8fc}
+.ahCols span:last-child{text-align:right;padding-right:14px}
+.ahFoot{border-top:1px solid var(--line);padding:14px 24px;font-size:.85rem}
+.ahEmpty{display:grid;justify-items:center;gap:10px;padding:45px 15px;color:var(--muted)}
+.ahForm{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px;overflow-wrap:anywhere}
+.ahForm .ahHead{padding:0}
+.ahForm textarea{resize:vertical;line-height:1.6}
+.ahDrop{display:flex;align-items:center;gap:18px;background:#f8faff;border:1.5px dashed #acbdfb;border-radius:12px;padding:28px 22px;flex-wrap:wrap}
+.ahDrop>div{flex:1;min-width:180px}
+.ahDrop>svg,.ahBack svg:first-child:not(button svg),.ahEmpty svg{color:var(--blue);width:32px;height:32px}
+.ahCounts{justify-content:flex-start;font-size:.86rem;gap:9px}
+.ahCounts span,.ahFlag{padding:5px 10px;background:#f0f3fd;color:#3554ad;border-radius:6px}
+.ahFlag.bad,.ahError{background:#fff0eb;color:#a3351c}
+.ahFlag.new{background:#e3f6ee;color:#117555}
+.ahCheck{flex-direction:row;justify-content:flex-start;gap:9px;cursor:pointer}
+.ahCheck input{width:16px;height:16px;accent-color:var(--blue)}
+.ahReview{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.ahReview>*+*{border-top:1px solid var(--line)}
+.ahReview summary,.ahReview .ahEnd{padding:10px 14px;cursor:pointer;font-size:.87rem}
+.ahReview .ahEnd{cursor:default}
+.ahReview details>div{padding:8px 18px;background:var(--soft);white-space:pre-wrap}
+.ahReview del{display:block;color:#ac453d;font-size:.86rem}
+.ahBack{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ahBack>div{border:1px solid var(--line);padding:20px;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ahBack>div p{margin:0 0 auto}
+.ahError{padding:14px;border-radius:10px;font-size:.9rem;justify-content:flex-start;flex-wrap:nowrap}
+@media(max-width:1160px){
+ .ahSummary{grid-template-columns:1fr 1fr;gap:19px 0}
+ .ahSummary>div:nth-child(3){border-left:none}
+ .ahTools label{max-width:none}
+ .ahLine{padding-inline:17px;gap:10px}
+}
+@media(max-width:740px){
+ .adminHub{gap:17px}
+ .ahTitle{gap:8px}
+ .ahGlyph{height:32px;width:32px;border-radius:9px}
+ .ahGlyph svg{width:17px;height:17px}
+ .ahSummary{padding:16px 0;gap:14px 0}
+ .ahSummary>div{padding:0 11px;gap:8px}
+ .ahSummary small{font-size:.73rem;display:block}
+ .ahSummary>div>div>b{font-size:1.23rem}
+ .ahSummary>.ahGauge{gap:5px}
+ .adminHub nav{gap:15px}
+ .adminHub nav button{font-size:.85rem;padding-bottom:10px}
+ .ahHead,.ahTools,.ahFoot,.ahForm{padding:16px}
+ .ahTools{padding-top:0}
+ .ahTools label{flex-basis:100%}
+ .adminHub .ahTools select{flex:1;min-width:92px;padding-inline:6px}
+ .ahTools button{padding:6px 8px;gap:5px}
+ .ahLine{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px;gap:6px 9px;align-items:start}
+ .ahLine>*{grid-column:1}
+ .ahLine .ahActions{grid-row:1/3;grid-column:2}
+ .ahLine .ahClip,.ahLine>small,.ahLine>a{grid-column:1/-1;font-size:.8rem}
+ .ahLine.ahCols{display:none}
+ .ahBack{grid-template-columns:1fr}
+ .ahDrop{padding:19px}
+ .ahHead .line{gap:6px}
+ .adminHub .btn{font-size:.81rem;gap:5px;padding:0 10px}
+ .ahHead .btn svg{width:15px;height:15px}
+}
+@media(max-width:740px){.ahGauge b{display:block;margin-top:2px}.adminHub nav{flex-wrap:wrap;gap:6px 16px;padding-bottom:7px}.adminHub nav button{padding:5px 0}}
